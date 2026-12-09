@@ -59,5 +59,6 @@ public class SimpleCharacterController : MonoBehaviour
         // Gravity
 
         rb.linearVelocity += Vector3.down * gravity * Time.deltaTime;
+
     }
 }
