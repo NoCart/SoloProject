@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.XR;
 
 public class CrashState : State
 {
@@ -8,6 +9,7 @@ public class CrashState : State
     public override void Enter()
     {
         crashDuration = rb.linearVelocity.magnitude;
+        print("Crash Duration: " +  crashDuration);
         impactTime = Time.time;
         rb.freezeRotation = false;
     }
@@ -18,7 +20,10 @@ public class CrashState : State
     public override void StateFixedUpdate()
     {
         if (crashDuration < Time.time - impactTime) { 
-            
+            if (rb.linearVelocity.y <= 0.1)
+            {
+                stateMachine.TransitionTo(GetComponent<WalkState>());
+            }
         }
         rb.linearVelocity += Vector3.down * player.gravity * Time.deltaTime;
     }
@@ -31,11 +36,11 @@ public class CrashState : State
     {
         if (collision.contacts[0].normal == Vector3.up) /*https://discussions.unity.com/t/getting-the-normals-of-the-surfaces-at-a-collision-point/701954*/
         { 
-            stateMachine.TransitionTo(GetComponent<WalkState>());
+            //stateMachine.TransitionTo(GetComponent<WalkState>());
         }
         else
         {
-            rb.AddForce(new Vector3(0, 50, 0), ForceMode.Impulse);
+            rb.AddForce(-rb.linearVelocity / 2, ForceMode.Impulse);
         }
 
 

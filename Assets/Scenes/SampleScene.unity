@@ -909,7 +909,7 @@ GameObject:
   m_Component:
   - component: {fileID: 913794445}
   m_Layer: 0
-  m_Name: Feet
+  m_Name: Feet (Deprecated)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
