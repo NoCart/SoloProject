@@ -5,27 +5,35 @@ public class State : MonoBehaviour
 {
 
     [NonSerialized] public StateMachine stateMachine;
+    [NonSerialized] public Rigidbody rb;
+    [NonSerialized] public Player player;
 
-    public void Start()
+    public virtual void Start()
     {
-        // We don't need to worry about state machine being null because the state code should not be run without a state machine
+        player = GetComponent<Player>();
+        rb = GetComponent<Rigidbody>();
         stateMachine = GetComponent<StateMachine>();
     }
 
-    public void Enter()
+    public virtual void Enter()
     {
 
     }
-    public void Exit()
+    public virtual void Exit()
     {
 
     }
-    public void StateFixedUpdate()
+    public virtual void StateFixedUpdate()
     {
         
     }
 
-    public void StateUpdate()
+    public virtual void StateUpdate()
+    {
+
+    }
+
+    public virtual void OnCollision(Collision collision)
     {
 
     }

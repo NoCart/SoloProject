@@ -7,6 +7,7 @@ public class StateMachine : MonoBehaviour
 
     void Start()
     {
+        state = GetComponent<WalkState>();
         state.Enter();
     }
 
@@ -26,5 +27,9 @@ public class StateMachine : MonoBehaviour
         state.Exit();
         state = newState;
         state.Enter();
+    }
+    public void OnCollisionEnter(Collision collision)
+    {
+        state.OnCollision(collision);
     }
 }
