@@ -47,9 +47,10 @@ public class CrashState : State
     }
     public override void OnCollision(Collision collision)
     {
-        if (collision.contacts[0].normal == Vector3.up) /*https://discussions.unity.com/t/getting-the-normals-of-the-surfaces-at-a-collision-point/701954*/
-        { 
-            //stateMachine.TransitionTo(GetComponent<WalkState>());
+        if (collision.gameObject.CompareTag("SuperRamp")) /*https://discussions.unity.com/t/getting-the-normals-of-the-surfaces-at-a-collision-point/701954*/
+        {
+            print("HIT RAMP");
+            rb.AddForce(collision.gameObject.transform.forward * 100f, ForceMode.Impulse);
         }
         else
         {
