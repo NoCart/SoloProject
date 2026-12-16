@@ -4,12 +4,15 @@ using UnityEngine.XR;
 public class CrashState : State
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    float crashDuration;
+    //float crashDuration;
     float impactTime;
     public override void Enter()
     {
-        crashDuration = rb.linearVelocity.magnitude;
-        print("Crash Duration: " +  crashDuration);
+        //crashDuration = rb.linearVelocity.magnitude;
+        //print("Crash Duration: " +  crashDuration);
+
+        Collision lastCollision = player.GetLastCollision();
+
         impactTime = Time.time;
         rb.freezeRotation = false;
     }
@@ -19,13 +22,22 @@ public class CrashState : State
     }
     public override void StateFixedUpdate()
     {
-        if (crashDuration < Time.time - impactTime) { 
-            if (rb.linearVelocity.y <= 0.1)
+        if (Mathf.Abs(rb.linearVelocity.y) <= 0.01)
+        {
+            rb.linearDamping = 1;
+        }
+        else
+        {
+            rb.linearDamping = 0;
+        }
+        if (rb.linearVelocity.magnitude < 0.2)
+        {
+            if (rb.linearVelocity.y <= 0.01)
             {
                 stateMachine.TransitionTo(GetComponent<WalkState>());
             }
         }
-        rb.linearVelocity += Vector3.down * player.gravity * Time.deltaTime;
+        //rb.linearVelocity += Vector3.down * player.gravity * Time.deltaTime;
     }
 
     public override void StateUpdate()

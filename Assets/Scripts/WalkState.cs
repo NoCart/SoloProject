@@ -5,6 +5,7 @@ public class WalkState : State
    
     public override void Enter()
     {
+        transform.rotation = new Quaternion(0, 0, 0, 1);
         GetComponent<Rigidbody>().freezeRotation = true;
     }
     
@@ -30,7 +31,7 @@ public class WalkState : State
 
         // Gravity
 
-        rb.linearVelocity += Vector3.down * player.gravity * Time.deltaTime;
+        //rb.linearVelocity += Vector3.down * player.gravity * Time.deltaTime;
 
     }
 }

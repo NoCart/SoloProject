@@ -13,11 +13,17 @@ public class Player : MonoBehaviour
 
     public PlayerCamera playerCamera;
 
+    // Hidden stuff
+
+    private Collision lastCollision;
+
     //public float onGroundSpherecastRadius;
 
     // Gameobjects
 
     //public Transform feetPosition;
+
+    // UI
 
     [NonSerialized] public Vector2 rawInputVector;
     [NonSerialized] public Vector2 mouseDelta;
@@ -43,6 +49,7 @@ public class Player : MonoBehaviour
         jumpPressed = value.Get<float>() != 0f;
     }
 
+
     // Built in Functions
     void Start()
     {
@@ -55,6 +62,11 @@ public class Player : MonoBehaviour
         
     }
 
+    public void OnCollisionEnter(Collision collision)
+    {
+        lastCollision = collision;
+    }
+
     //public void OnDrawGizmos()
     //{
     //    Gizmos.color = Color.blue;
@@ -62,6 +74,11 @@ public class Player : MonoBehaviour
     //}
 
     // Helper Functions
+
+    public Collision GetLastCollision()
+    {
+        return lastCollision;
+    }
 
     //public bool isOnGround()
     //{

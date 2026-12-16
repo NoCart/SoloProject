@@ -13,7 +13,9 @@ public class AirState : State
     }
     public override void StateFixedUpdate()
     {
-        rb.linearVelocity += Vector3.down * player.gravity * Time.deltaTime;
+        Vector3 direction = player.playerCamera.getRotation().eulerAngles;
+        rb.AddRelativeTorque(Quaternion.AngleAxis(direction.y, Vector3.up) * new Vector3(player.rawInputVector.y * player.speed, rb.linearVelocity.y, -player.rawInputVector.x * player.speed));
+        //rb.linearVelocity += Vector3.down * player.gravity * Time.deltaTime;
     }
 
     public override void StateUpdate()
