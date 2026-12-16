@@ -34,6 +34,7 @@ public class CrashState : State
         {
             if (rb.linearVelocity.y <= 0.01)
             {
+                rb.linearDamping = 0;
                 stateMachine.TransitionTo(GetComponent<WalkState>());
             }
         }

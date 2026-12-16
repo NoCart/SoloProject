@@ -29,6 +29,11 @@ public class WalkState : State
             stateMachine.TransitionTo(GetComponent<AirState>());
         }
 
+        if (Mathf.Abs(rb.linearVelocity.y) > 0.1f)
+        {
+            stateMachine.TransitionTo(GetComponent<AirState>());
+        }
+
         // Gravity
 
         //rb.linearVelocity += Vector3.down * player.gravity * Time.deltaTime;
