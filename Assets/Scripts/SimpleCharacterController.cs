@@ -8,12 +8,14 @@ public class SimpleCharacterController : MonoBehaviour
     // Stats
 
     public float speed = 5.0f;
+
+    
+    // Reworked to use unity physics engine
     public float gravity = 5f;
 
     // Components
 
     private Rigidbody rb;
-
     // Refrences
 
     public PlayerCamera playerCamera;
@@ -21,6 +23,7 @@ public class SimpleCharacterController : MonoBehaviour
     // Input variables
     Vector2 rawInputVector;
     Vector2 mouseDelta;
+    bool jumpPressed;
     public void OnMove(InputValue value)
     {
         rawInputVector = value.Get<Vector2>();
@@ -33,6 +36,11 @@ public class SimpleCharacterController : MonoBehaviour
         
     }
 
+    public void OnJump(InputValue value)
+    {
+        print(value.Get<float>());
+        jumpPressed = value.Get<float>() != 0f;
+    }
 
 
 
@@ -54,11 +62,14 @@ public class SimpleCharacterController : MonoBehaviour
 
         Vector2 normalizedInputVector = Vector2.Normalize(rawInputVector);
         rb.linearVelocity = Quaternion.AngleAxis(direction.y, Vector3.up) * new Vector3(normalizedInputVector.x * speed, rb.linearVelocity.y, normalizedInputVector.y * speed);
-        print(rb.linearVelocity);
+
+        if (jumpPressed) {
+            rb.AddForce(transform.up * 100);
+        }
 
         // Gravity
 
-        rb.linearVelocity += Vector3.down * gravity * Time.deltaTime;
+        rb.linearVelocity +=  Vector3.down * gravity * Time.deltaTime;
 
     }
 }
