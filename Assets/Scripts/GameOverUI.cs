@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "GameOverUI", menuName = "Custom/GameOverUI")]
@@ -22,15 +23,13 @@ public class GameOverUI : ScriptableObject
     public void OnPlayerWin(RunStats stats)
     {
         result = "You won!";
-        bonususList = "+ " + stats.damage + " damage";
-        bonususList = bonususList + "\n+ " + stats.distanceTraveled + " distance traveled";
+        CalculateScore(stats);
     }
 
     public void OnPlayerLose(RunStats stats)
     {
         result = "You lost :(";
-        bonususList = "+ " + stats.damage + " damage";
-        bonususList = bonususList + "\n+ " + stats.distanceTraveled + " distance traveled";
+        CalculateScore(stats);
     }
 
     public void OnResetButtonPressed()
@@ -38,7 +37,13 @@ public class GameOverUI : ScriptableObject
         opacity = 0f;
         GameManager.RespawnPlayer();
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
 
-
+    // Helper functions
+    private void CalculateScore(RunStats stats)
+    {
+        bonususList = "- " + Mathf.Ceil(stats.damage) + " damage taken";
+        bonususList = bonususList + "\n- " + Mathf.Ceil(stats.distanceTraveled) + "m traveled";
+        int score = (Mathf.CeilToInt(stats.distanceTraveled) / 20) * Mathf.CeilToInt(stats.damage);
+        bonususList = bonususList + "\nScore: " + score;
+    }
 }
