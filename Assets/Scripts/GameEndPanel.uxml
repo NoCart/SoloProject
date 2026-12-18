@@ -1,0 +1,21 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/EndScreen.uss?fileID=7433441132597879392&amp;guid=253ce74851bc73a47b814b71f735240e&amp;type=3#EndScreen"/>
+    <ui:VisualElement name="UIContainer" data-source="project://database/Assets/GameOverUI.asset?fileID=11400000&amp;guid=543e3dbe40b44094ead44367eb30712f&amp;type=2#GameOverUI" enabled="true" style="flex-grow: 1; display: flex; visibility: visible; top: 1%; justify-content: center; align-self: center; align-content: center;">
+        <ui:Label text="Game Win" name="Result" style="align-self: center; align-content: auto; justify-content: flex-start; -unity-text-align: middle-center; font-size: 28px;">
+            <Bindings>
+                <ui:DataBinding property="text" data-source-path="result" binding-mode="ToTarget"/>
+            </Bindings>
+        </ui:Label>
+        <ui:Image source="project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=4456449167576933126&amp;guid=b5c7c3887b912c345812f6d208aa00f7&amp;type=3#check-dash@2x" scale-mode="ScaleAndCrop" tint-color="rgb(0, 0, 0)" style="height: 1%;"/>
+        <ui:Label text="+ Bonus 1&#10;+ Bonus 2&#10;+ Bonus 3&#10;Total Score: 40" name="Scoring" selectable="false" focusable="true" style="align-self: center; justify-content: flex-start; -unity-text-align: middle-center; font-size: 18px;">
+            <Bindings>
+                <ui:DataBinding property="text" data-source-path="bonususList" binding-mode="ToTarget"/>
+            </Bindings>
+        </ui:Label>
+        <ui:Button text="Try Again" name="Restart" style="width: 201px; align-self: center; height: 23px; -unity-text-align: middle-center; justify-content: flex-start;"/>
+        <ui:Button text="Return to menu" name="Menu" style="width: 201px; align-self: center; height: 23px; -unity-text-align: middle-center; justify-content: flex-start;"/>
+        <Bindings>
+            <ui:DataBinding property="style.opacity" data-source-path="opacity" binding-mode="ToTarget"/>
+        </Bindings>
+    </ui:VisualElement>
+</ui:UXML>

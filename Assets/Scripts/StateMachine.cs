@@ -4,6 +4,7 @@ public class StateMachine : MonoBehaviour
 {
 
     State state;
+    public bool frozen = false;
 
     void Start()
     {
@@ -14,11 +15,19 @@ public class StateMachine : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (frozen)
+        {
+            return;
+        }
         state.StateUpdate();
     }
 
     private void FixedUpdate()
     {
+        if (frozen)
+        {
+            return;
+        }
         state.StateFixedUpdate();
     }
 

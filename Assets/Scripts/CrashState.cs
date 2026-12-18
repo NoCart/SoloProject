@@ -24,7 +24,7 @@ public class CrashState : State
     {
         if (Mathf.Abs(rb.linearVelocity.y) <= 0.01)
         {
-            rb.linearDamping = 1;
+            rb.linearDamping = 0.5f;
         }
         else
         {
