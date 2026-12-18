@@ -64,6 +64,14 @@ public class Player : MonoBehaviour
 
     public void OnCollisionEnter(Collision collision)
     {
+        if (collision.gameObject.CompareTag("EndingWall") == true)
+        {
+            GameManager.EndGame(true);
+        }
+        else if (collision.gameObject.CompareTag("KillArea") == true)
+        {
+            GameManager.EndGame(false);
+        }
         lastCollision = collision;
     }
 

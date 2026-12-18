@@ -6,6 +6,7 @@ TagManager:
   tags:
   - SuperRamp
   - EndingWall
+  - KillArea
   layers:
   - Default
   - TransparentFX
