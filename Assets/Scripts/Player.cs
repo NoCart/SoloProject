@@ -13,9 +13,18 @@ public class Player : MonoBehaviour
 
     public PlayerCamera playerCamera;
 
+    public RunStats runStats;
+
     // Hidden stuff
 
     private Collision lastCollision;
+
+    private bool dead = false;
+
+    private Vector3 spawnPoint = Vector3.zero;
+
+    private StateMachine stateMachine;
+    private Rigidbody rb;
 
     //public float onGroundSpherecastRadius;
 
@@ -53,7 +62,11 @@ public class Player : MonoBehaviour
     // Built in Functions
     void Start()
     {
-        Cursor.lockState = CursorLockMode.Locked;
+        spawnPoint = transform.position;
+        GameManager.gameEnd += OnGameOver;
+        GameManager.respawnPlayer += Respawn;
+        stateMachine = GetComponent<StateMachine>();
+        rb = GetComponent<Rigidbody>();
     }
 
     // Update is called once per frame
@@ -64,17 +77,36 @@ public class Player : MonoBehaviour
 
     public void OnCollisionEnter(Collision collision)
     {
+        if (dead) { return; }
+        runStats.damage += collision.impulse.magnitude;
+        runStats.distanceTraveled = Vector3.Distance(transform.position, spawnPoint);
+        print(runStats.damage);
+        if (collision.gameObject.CompareTag("EndingWall") == true)
+        {
+            GameManager.EndGame(true);
+        }
+        else if (collision.gameObject.CompareTag("KillArea") == true)
+        {
+            GameManager.EndGame(false);
+        }
         lastCollision = collision;
     }
 
-    //public void OnDrawGizmos()
-    //{
-    //    Gizmos.color = Color.blue;
-    //    Gizmos.DrawSphere(feetPosition.position, onGroundSpherecastRadius);
-    //}
+    private void OnDestroy()
+    {
+        GameManager.gameEnd -= OnGameOver;
+        GameManager.respawnPlayer -= Respawn;
+    }
 
-    // Helper Functions
+    // Game Manager Events
 
+    public void OnGameOver()
+    {
+        stateMachine.frozen = true;
+        dead = true;
+    }
+    
+    // Helper functions
     public Collision GetLastCollision()
     {
         return lastCollision;
@@ -85,4 +117,15 @@ public class Player : MonoBehaviour
     //    return Physics.SphereCast(new Ray(feetPosition.position, -transform.up), onGroundSpherecastRadius, 0.1f);
     //}
 
+    public void Respawn()
+    {
+        transform.position = spawnPoint;
+        rb.linearVelocity = Vector3.zero;
+        stateMachine.TransitionTo(GetComponent<WalkState>());
+        stateMachine.frozen = false;
+        dead = false;
+        runStats.distanceTraveled = 0f;
+        runStats.damage = 0f;
+        Cursor.lockState = CursorLockMode.Locked;
+    }
 }
