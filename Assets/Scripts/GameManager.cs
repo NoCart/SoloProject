@@ -6,6 +6,7 @@ public class GameManager : MonoBehaviour
     public static UnityAction gameEnd;
     public static UnityAction playerWin;
     public static UnityAction playerLose;
+    public static UnityAction respawnPlayer;
 
     public static void EndGame(bool playerWins)
     {
@@ -18,4 +19,9 @@ public class GameManager : MonoBehaviour
             playerLose.Invoke();
         }
     }
+
+    public static void RespawnPlayer() {
+        respawnPlayer.Invoke();
+    }
+
 }

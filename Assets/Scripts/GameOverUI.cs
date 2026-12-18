@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "GameOverUI", menuName = "Custom/GameOverUI")]
@@ -30,6 +31,12 @@ public class GameOverUI : ScriptableObject
         result = "You lost :(";
         bonususList = "+ " + stats.damage + " damage";
         bonususList = bonususList + "\n+ " + stats.distanceTraveled + " distance traveled";
+    }
+
+    public void OnResetButtonPressed()
+    {
+        opacity = 0f;
+        GameManager.RespawnPlayer();
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 

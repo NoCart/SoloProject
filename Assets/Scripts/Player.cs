@@ -64,6 +64,7 @@ public class Player : MonoBehaviour
     {
         spawnPoint = transform.position;
         GameManager.gameEnd += OnGameOver;
+        GameManager.respawnPlayer += Respawn;
         stateMachine = GetComponent<StateMachine>();
         rb = GetComponent<Rigidbody>();
     }
@@ -78,6 +79,7 @@ public class Player : MonoBehaviour
     {
         if (dead) { return; }
         runStats.damage += collision.impulse.magnitude;
+        runStats.distanceTraveled = Vector3.Distance(transform.position, spawnPoint);
         print(runStats.damage);
         if (collision.gameObject.CompareTag("EndingWall") == true)
         {
@@ -93,6 +95,7 @@ public class Player : MonoBehaviour
     private void OnDestroy()
     {
         GameManager.gameEnd -= OnGameOver;
+        GameManager.respawnPlayer -= Respawn;
     }
 
     // Game Manager Events
@@ -119,6 +122,8 @@ public class Player : MonoBehaviour
         transform.position = spawnPoint;
         rb.linearVelocity = Vector3.zero;
         stateMachine.TransitionTo(GetComponent<WalkState>());
+        stateMachine.frozen = false;
+        dead = false;
         runStats.distanceTraveled = 0f;
         runStats.damage = 0f;
         Cursor.lockState = CursorLockMode.Locked;

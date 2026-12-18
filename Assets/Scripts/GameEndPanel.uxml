@@ -12,8 +12,6 @@
                 <ui:DataBinding property="text" data-source-path="bonususList" binding-mode="ToTarget"/>
             </Bindings>
         </ui:Label>
-        <ui:Button text="Try Again" name="Restart" style="width: 201px; align-self: center; height: 23px; -unity-text-align: middle-center; justify-content: flex-start;"/>
-        <ui:Button text="Return to menu" name="Menu" style="width: 201px; align-self: center; height: 23px; -unity-text-align: middle-center; justify-content: flex-start;"/>
         <Bindings>
             <ui:DataBinding property="style.opacity" data-source-path="opacity" binding-mode="ToTarget"/>
         </Bindings>
