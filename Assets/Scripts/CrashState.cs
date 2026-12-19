@@ -30,13 +30,17 @@ public class CrashState : State
         {
             rb.linearDamping = 0;
         }
-        if (rb.linearVelocity.magnitude < 0.2)
+        if (rb.linearVelocity.magnitude < 1f)
         {
-            if (rb.linearVelocity.y <= 0.01)
-            {
                 rb.linearDamping = 0;
-                stateMachine.TransitionTo(GetComponent<WalkState>());
-            }
+                if (player.IsOnGround())
+                {
+                    stateMachine.TransitionTo(GetComponent<WalkState>());
+                }
+                else
+                {
+                    stateMachine.TransitionTo(GetComponent<AirState>());
+                }
         }
         //rb.linearVelocity += Vector3.down * player.gravity * Time.deltaTime;
     }
@@ -47,15 +51,15 @@ public class CrashState : State
     }
     public override void OnCollision(Collision collision)
     {
-        if (collision.gameObject.CompareTag("SuperRamp")) /*https://discussions.unity.com/t/getting-the-normals-of-the-surfaces-at-a-collision-point/701954*/
-        {
-            print("HIT RAMP");
-            rb.AddForce(collision.gameObject.transform.forward * 100f, ForceMode.Impulse);
-        }
-        else
-        {
-            rb.AddForce(-rb.linearVelocity / 2, ForceMode.Impulse);
-        }
+        //if (collision.gameObject.CompareTag("SuperRamp")) /*https://discussions.unity.com/t/getting-the-normals-of-the-surfaces-at-a-collision-point/701954*/
+        //{
+         //   print("HIT RAMP");
+          //  rb.AddForce(collision.gameObject.transform.forward * 100f, ForceMode.Impulse);
+        //}
+        //else
+        //{
+            //rb.AddForce(-rb.linearVelocity / 2, ForceMode.Impulse);
+        //}
 
 
 

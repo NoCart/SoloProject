@@ -5,10 +5,17 @@ using UnityEngine;
 
 public class SoundManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public AudioClip testSound;
+
+    // Tracks
+
+    public AudioClip inGameMusic;
+    public AudioClip mainMenuMusic;
+    public AudioClip gameOverMusic;
+
 
     private float lastSoundTime = 0;
+
+    AudioSource backgroundMusicSource;
 
     public enum SoundTypes
     {
@@ -21,10 +28,42 @@ public class SoundManager : MonoBehaviour
         {0, 0f},
         {1, 0.2f}
     };
-    
+
+    private void Awake()
+    {
+        GameManager.openMainMenu += OnMainMenuOpen;
+        GameManager.closeMainMenu += OnMainMenuClose;
+        GameManager.gameEnd += OnGameOver;
+    }
     private void Start()
     {
         GameManager.playSoundAt += PlaySoundAt;
+        backgroundMusicSource = GetComponent<AudioSource>();
+    }
+
+    // Signals
+
+    public void OnMainMenuOpen()
+    {
+        SetBackgroundMusic(mainMenuMusic);
+    }
+
+    public void OnMainMenuClose()
+    {
+        SetBackgroundMusic(inGameMusic);
+    }
+
+    public void OnGameOver()
+    {
+        //SetBackgroundMusic(gameOverMusic);
+    }
+
+
+    // Sound Manager functions
+    public void SetBackgroundMusic(AudioClip song)
+    {
+        backgroundMusicSource.clip = song;
+        backgroundMusicSource.Play();
     }
     public void PlaySoundAt(Vector3 position, AudioClip sound, int soundType)
     {
@@ -62,5 +101,8 @@ public class SoundManager : MonoBehaviour
     private void OnDestroy()
     {
         GameManager.playSoundAt -= PlaySoundAt;
+        GameManager.openMainMenu -= OnMainMenuOpen;
+        GameManager.closeMainMenu -= OnMainMenuClose;
+        GameManager.gameEnd -= OnGameOver;
     }
 }

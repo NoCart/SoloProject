@@ -9,6 +9,7 @@ public class Player : MonoBehaviour
 
     public AudioClip lightImpactSound;
     public AudioClip heavyImpactSound;
+    public AudioClip massiveImpactSound;
 
     // Stats
 
@@ -35,7 +36,7 @@ public class Player : MonoBehaviour
 
     // Gameobjects
 
-    //public Transform feetPosition;
+    public Transform feetPosition;
 
     // UI
 
@@ -67,7 +68,6 @@ public class Player : MonoBehaviour
         GameManager.gameEnd += OnGameOver;
         GameManager.openMainMenu += OnMainMenuOpen;
         GameManager.closeMainMenu += OnMainMenuClose;
-        GameManager.respawnPlayer += Respawn;
         stateMachine = GetComponent<StateMachine>();
         rb = GetComponent<Rigidbody>();
         spawnPoint = transform.position;
@@ -76,19 +76,26 @@ public class Player : MonoBehaviour
     // Built in Functions
     void Start()
     {
-        
+        GameManager.respawnPlayer += Respawn;
     }
 
     // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     public void OnCollisionEnter(Collision collision)
     {
+
         if (dead) { return; }
+
         float damage = collision.impulse.magnitude;
+        
+        if (collision.gameObject.CompareTag("SuperRamp")) /*https://discussions.unity.com/t/getting-the-normals-of-the-surfaces-at-a-collision-point/701954*/
+        {
+            print("HIT RAMP");
+            damage += 100;
+            GameManager.PlaySoundAt(transform.position, massiveImpactSound, (int)SoundManager.SoundTypes.Impact);
+            rb.AddForce(collision.gameObject.transform.forward * 100f, ForceMode.Impulse);
+        }
+
         print(damage);
         runStats.damage += damage;
         if (damage > 100)
@@ -131,14 +138,14 @@ public class Player : MonoBehaviour
         return lastCollision;
     }
 
-    //public bool isOnGround()
-    //{
-    //    return Physics.SphereCast(new Ray(feetPosition.position, -transform.up), onGroundSpherecastRadius, 0.1f);
-    //}
+    public bool IsOnGround()
+    {
+        return Physics.SphereCast(new Ray(transform.position, Vector3.down), 0.5f, 0.7f);
+    }
 
     public void Respawn()
     {
-        transform.position = spawnPoint;
+        rb.position = spawnPoint;
         rb.linearVelocity = Vector3.zero;
         stateMachine.TransitionTo(GetComponent<WalkState>());
         stateMachine.frozen = false;
@@ -150,7 +157,7 @@ public class Player : MonoBehaviour
 
     public void OnMainMenuOpen()
     {
-        transform.position = spawnPoint;
+        rb.position = spawnPoint;
         rb.linearVelocity = Vector3.zero;
         stateMachine.TransitionTo(GetComponent<WalkState>());
         stateMachine.frozen = true;
