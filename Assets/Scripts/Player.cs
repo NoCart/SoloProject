@@ -5,6 +5,11 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    // Sounds
+
+    public AudioClip lightImpactSound;
+    public AudioClip heavyImpactSound;
+
     // Stats
 
     public float speed = 5.0f;
@@ -54,7 +59,6 @@ public class Player : MonoBehaviour
 
     public void OnJump(InputValue value)
     {
-        print(value.Get<float>());
         jumpPressed = value.Get<float>() != 0f;
     }
 
@@ -78,9 +82,17 @@ public class Player : MonoBehaviour
     public void OnCollisionEnter(Collision collision)
     {
         if (dead) { return; }
-        runStats.damage += collision.impulse.magnitude;
-        runStats.distanceTraveled = Vector3.Distance(transform.position, spawnPoint);
-        print(runStats.damage);
+        float damage = collision.impulse.magnitude;
+        print(damage);
+        runStats.damage += damage;
+        if (damage > 100)
+        {
+            GameManager.PlaySoundAt(transform.position, heavyImpactSound);
+        }
+        else if (damage > 30) {
+            GameManager.PlaySoundAt(transform.position, lightImpactSound);
+        }
+            runStats.distanceTraveled = Vector3.Distance(transform.position, spawnPoint);
         if (collision.gameObject.CompareTag("EndingWall") == true)
         {
             GameManager.EndGame(true);

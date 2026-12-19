@@ -203,7 +203,6 @@ GameObject:
   m_Component:
   - component: {fileID: 330585546}
   - component: {fileID: 330585545}
-  - component: {fileID: 330585544}
   - component: {fileID: 330585547}
   m_Layer: 0
   m_Name: Main Camera
@@ -212,14 +211,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &330585544
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 330585543}
-  m_Enabled: 1
 --- !u!20 &330585545
 Camera:
   m_ObjectHideFlags: 0
@@ -700,6 +691,7 @@ GameObject:
   - component: {fileID: 447838011}
   - component: {fileID: 447838014}
   - component: {fileID: 447838015}
+  - component: {fileID: 447838016}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -885,6 +877,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96189e37a93d56c45b8a630888c4f128, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StateMachine
+  frozen: 0
 --- !u!114 &447838013
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -897,6 +890,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e1dfbebf6349ff45a8fbb128a03bcbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
+  lightImpactSound: {fileID: 8300000, guid: 573009f96171e7e4a96c056ac6b0aa47, type: 3}
+  heavyImpactSound: {fileID: 8300000, guid: 95a43f6b8e7287643a61ae99fe218d62, type: 3}
   speed: 20
   gravity: 5
   playerCamera: {fileID: 1072617668}
@@ -925,6 +920,59 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6f9185a4fdb24548a44076d089e11ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrashState
+--- !u!81 &447838016
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 447838002}
+  m_Enabled: 1
+--- !u!1 &492318719
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 492318720}
+  - component: {fileID: 492318721}
+  m_Layer: 0
+  m_Name: SoundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &492318720
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492318719}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &492318721
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492318719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24ae4cc1ee5d97d4dbf38a6ee4dde7a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  testSound: {fileID: 8300000, guid: 6062178d241ffd44db1fd3dbea335564, type: 3}
 --- !u!4 &554561290 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3633516884467153831, guid: 3793e34f93e9dd84a9e948100eebac4f, type: 3}
@@ -3010,3 +3058,4 @@ SceneRoots:
   - {fileID: 1730090790}
   - {fileID: 1055023007}
   - {fileID: 698522053}
+  - {fileID: 492318720}
