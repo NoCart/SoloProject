@@ -7,7 +7,9 @@ public class GameManager : MonoBehaviour
     public static UnityAction playerWin;
     public static UnityAction playerLose;
     public static UnityAction respawnPlayer;
-    public static UnityAction<Vector3, AudioClip> playSoundAt;
+    public static UnityAction<Vector3, AudioClip, int> playSoundAt;
+    public static UnityAction openMainMenu;
+    public static UnityAction closeMainMenu;
 
     public static void EndGame(bool playerWins)
     {
@@ -25,9 +27,19 @@ public class GameManager : MonoBehaviour
         respawnPlayer.Invoke();
     }
 
-    public static void PlaySoundAt(Vector3 position, AudioClip sound)
+    public static void PlaySoundAt(Vector3 position, AudioClip sound, int soundType)
     {
-        playSoundAt.Invoke(position, sound);
+        playSoundAt.Invoke(position, sound, soundType);
     }
 
+    public static void SetMainMenu(bool value)
+    {
+        if (value) { 
+            openMainMenu.Invoke();
+        }
+        else
+        {
+            closeMainMenu.Invoke();
+        }
+    }
 }

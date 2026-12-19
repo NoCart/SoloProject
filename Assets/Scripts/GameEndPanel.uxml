@@ -16,4 +16,10 @@
             <ui:DataBinding property="style.opacity" data-source-path="opacity" binding-mode="ToTarget"/>
         </Bindings>
     </ui:VisualElement>
+    <ui:VisualElement name="MainMenu" enabled="true" picking-mode="Ignore" data-source="project://database/Assets/MainMenu.asset?fileID=11400000&amp;guid=1858b1bdc11db46418af00528a07e46d&amp;type=2#MainMenu" style="flex-grow: 1; flex-basis: initial; position: absolute; top: 0%; bottom: 30%; right: 30%; left: 30%; align-content: center; align-self: center; justify-content: center;">
+        <ui:Label text="Crash Tester" name="Title" style="align-self: center; font-size: 32px; -unity-text-outline-width: 0; color: rgb(255, 255, 255); text-shadow: 0 0 30px rgb(0, 0, 0);"/>
+        <Bindings>
+            <ui:DataBinding property="style.opacity" data-source-path="opacity" binding-mode="ToTarget"/>
+        </Bindings>
+    </ui:VisualElement>
 </ui:UXML>

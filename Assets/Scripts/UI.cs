@@ -1,24 +1,30 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using static UnityEditor.Experimental.GraphView.Port;
 public class UI : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public GameOverUI gameOverUI;
+    public MainMenuUI mainMenuUI;
     public RunStats runStats;
 
     private PanelRenderer panelRenderer;
 
 
-    void Start()
+    private void Awake()
     {
-        UnityEngine.Cursor.lockState = CursorLockMode.Locked;
         GameManager.gameEnd += OnGameEnd;
         GameManager.playerWin += OnPlayerWin;
         GameManager.playerLose += OnPlayerLose;
-        gameOverUI.OnGameStart();
+        GameManager.openMainMenu += OnMainMenuOpen;
+        GameManager.closeMainMenu += OnMainMenuClose;
         panelRenderer = GetComponent<PanelRenderer>();
         panelRenderer.RegisterUIReloadCallback(OnUIReload);
-        
+    }
+    void Start()
+    {
+        gameOverUI.OnGameStart();
+        GameManager.SetMainMenu(true);
     }
 
     // Update is called once per frame
@@ -44,6 +50,16 @@ public class UI : MonoBehaviour
         resetButton.text = "Try again";
         resetButton.clicked += OnResetButtonPressed;
         root.ElementAt(0).Add(resetButton);
+
+        Button mainMenuButton = new Button();
+        mainMenuButton.text = "Main Menu";
+        mainMenuButton.clicked += OnMainMenuButtonPressed;
+        root.ElementAt(0).Add(mainMenuButton);
+
+        Button playButton = new Button();
+        playButton.text = "Play";
+        playButton.clicked += OnPlayButtonPressed;
+        root.ElementAt(1).Add(playButton);
     }
 
     // UI Button functions
@@ -53,10 +69,33 @@ public class UI : MonoBehaviour
         gameOverUI.OnResetButtonPressed();
     }
 
+    public void OnMainMenuButtonPressed()
+    {
+        gameOverUI.opacity = 0f;
+        GameManager.SetMainMenu(true);
+    }
+
+    public void OnPlayButtonPressed()
+    {
+        GameManager.SetMainMenu(false);
+    }
+
     private void OnDestroy()
     {
         GameManager.gameEnd -= OnGameEnd;
         GameManager.playerWin -= OnPlayerWin;
         GameManager.playerLose -= OnPlayerLose;
+        GameManager.openMainMenu -= OnMainMenuOpen;
+        GameManager.closeMainMenu -= OnMainMenuClose;
+    }
+
+    public void OnMainMenuOpen()
+    {
+        mainMenuUI.OnMainMenuOpen();
+    }
+
+    public void OnMainMenuClose()
+    {
+        mainMenuUI.OnMainMenuClose();
     }
 }

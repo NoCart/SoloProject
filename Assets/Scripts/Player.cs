@@ -62,15 +62,21 @@ public class Player : MonoBehaviour
         jumpPressed = value.Get<float>() != 0f;
     }
 
+    private void Awake()
+    {
+        GameManager.gameEnd += OnGameOver;
+        GameManager.openMainMenu += OnMainMenuOpen;
+        GameManager.closeMainMenu += OnMainMenuClose;
+        GameManager.respawnPlayer += Respawn;
+        stateMachine = GetComponent<StateMachine>();
+        rb = GetComponent<Rigidbody>();
+        spawnPoint = transform.position;
+    }
 
     // Built in Functions
     void Start()
     {
-        spawnPoint = transform.position;
-        GameManager.gameEnd += OnGameOver;
-        GameManager.respawnPlayer += Respawn;
-        stateMachine = GetComponent<StateMachine>();
-        rb = GetComponent<Rigidbody>();
+        
     }
 
     // Update is called once per frame
@@ -87,10 +93,10 @@ public class Player : MonoBehaviour
         runStats.damage += damage;
         if (damage > 100)
         {
-            GameManager.PlaySoundAt(transform.position, heavyImpactSound);
+            GameManager.PlaySoundAt(transform.position, heavyImpactSound, (int)SoundManager.SoundTypes.Impact);
         }
         else if (damage > 30) {
-            GameManager.PlaySoundAt(transform.position, lightImpactSound);
+            GameManager.PlaySoundAt(transform.position, lightImpactSound, (int)SoundManager.SoundTypes.Impact);
         }
             runStats.distanceTraveled = Vector3.Distance(transform.position, spawnPoint);
         if (collision.gameObject.CompareTag("EndingWall") == true)
@@ -108,6 +114,7 @@ public class Player : MonoBehaviour
     {
         GameManager.gameEnd -= OnGameOver;
         GameManager.respawnPlayer -= Respawn;
+        GameManager.openMainMenu -= OnMainMenuOpen;
     }
 
     // Game Manager Events
@@ -134,6 +141,24 @@ public class Player : MonoBehaviour
         transform.position = spawnPoint;
         rb.linearVelocity = Vector3.zero;
         stateMachine.TransitionTo(GetComponent<WalkState>());
+        stateMachine.frozen = false;
+        dead = false;
+        runStats.distanceTraveled = 0f;
+        runStats.damage = 0f;
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
+    public void OnMainMenuOpen()
+    {
+        transform.position = spawnPoint;
+        rb.linearVelocity = Vector3.zero;
+        stateMachine.TransitionTo(GetComponent<WalkState>());
+        stateMachine.frozen = true;
+        dead = true;
+    }
+
+    public void OnMainMenuClose()
+    {
         stateMachine.frozen = false;
         dead = false;
         runStats.distanceTraveled = 0f;
