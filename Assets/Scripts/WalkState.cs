@@ -35,7 +35,7 @@ public class WalkState : State
         Vector2 normalizedInputVector = Vector2.Normalize(player.rawInputVector);
 
          
-        GroundVelocity = Vector2.Lerp(GroundVelocity, new Vector2(normalizedInputVector.x * player.speed, normalizedInputVector.y * player.speed), Time.deltaTime * 2f);
+        GroundVelocity = Vector2.Lerp(GroundVelocity, new Vector2(normalizedInputVector.x * player.speed, normalizedInputVector.y * player.speed), Time.deltaTime * player.acceleration);
         if (normalizedInputVector == Vector2.zero)
         {
             GroundVelocity = Vector2.zero;

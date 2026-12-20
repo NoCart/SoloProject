@@ -8,6 +8,10 @@ public class SoundManager : MonoBehaviour
 
     // Tracks
 
+    public AmbienceData ambienceData;
+
+    public AudioSource windPlayer;
+
     public AudioClip inGameMusic;
     public AudioClip mainMenuMusic;
     public AudioClip gameOverMusic;
@@ -39,6 +43,18 @@ public class SoundManager : MonoBehaviour
     {
         GameManager.playSoundAt += PlaySoundAt;
         backgroundMusicSource = GetComponent<AudioSource>();
+    }
+
+    public void FixedUpdate()
+    {
+        float limitedSpeed = Mathf.Clamp(ambienceData.playerSpeed, 0, 40);
+        float volume = MapRange(limitedSpeed, 0, 40, 0, 1);
+        float pitch = MapRange(limitedSpeed, 0, 40, -2, 2);
+
+        windPlayer.volume = volume;
+        windPlayer.pitch = pitch;
+        
+        
     }
 
     // Signals
@@ -104,5 +120,10 @@ public class SoundManager : MonoBehaviour
         GameManager.openMainMenu -= OnMainMenuOpen;
         GameManager.closeMainMenu -= OnMainMenuClose;
         GameManager.gameEnd -= OnGameOver;
+    }
+
+    private float MapRange(float value, float a1, float a2, float b1, float b2)
+    {
+        return b1 + ( (value - a1) * (b2 - b1) ) / (a2 - a1); // Map range formula
     }
 }

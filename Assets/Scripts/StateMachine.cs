@@ -41,4 +41,6 @@ public class StateMachine : MonoBehaviour
     {
         state.OnCollision(collision);
     }
+
+    public State GetState() { return state; }
 }

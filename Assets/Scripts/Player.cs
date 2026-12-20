@@ -11,6 +11,10 @@ public class Player : MonoBehaviour
     public AudioClip heavyImpactSound;
     public AudioClip massiveImpactSound;
 
+    // Scriptable Objects
+
+    public AmbienceData ambienceData;
+
     // Stats
 
     public float speed = 5.0f;
@@ -20,6 +24,8 @@ public class Player : MonoBehaviour
     public PlayerCamera playerCamera;
 
     public RunStats runStats;
+
+    public float acceleration;
 
     // Hidden stuff
 
@@ -79,6 +85,11 @@ public class Player : MonoBehaviour
         GameManager.respawnPlayer += Respawn;
     }
 
+    private void FixedUpdate()
+    {
+        ambienceData.playerSpeed = rb.linearVelocity.magnitude;
+    }
+
     // Update is called once per frame
 
     public void OnCollisionEnter(Collision collision)
@@ -92,6 +103,10 @@ public class Player : MonoBehaviour
         {
             print("HIT RAMP");
             damage += 100;
+            if (stateMachine.GetState() is WalkState)
+            {
+                stateMachine.TransitionTo(GetComponent<CrashState>());
+            }
             GameManager.PlaySoundAt(transform.position, massiveImpactSound, (int)SoundManager.SoundTypes.Impact);
             rb.AddForce(collision.gameObject.transform.forward * 100f, ForceMode.Impulse);
         }

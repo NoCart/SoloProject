@@ -66,9 +66,16 @@ public class PlayerCamera : MonoBehaviour
         eulerRotation.y = yaw;
         eulerRotation.x = pitch;
         transform.rotation = Quaternion.Euler(eulerRotation);
-        
-        
-        //cameraObject.transform.position = (Vector3.back) * cameraDistance;
+
+        RaycastHit hit;
+        if (Physics.Raycast(transform.position, -transform.forward, out hit, cameraDistance, 256))
+        {
+            cameraObject.transform.position = hit.point + hit.normal * 0.01f;
+        }
+        else
+        {
+            cameraObject.transform.position = transform.position - (transform.forward * cameraDistance);
+        }
 
 
     }
