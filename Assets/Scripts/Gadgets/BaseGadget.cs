@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class BaseGadget : MonoBehaviour
 {
@@ -15,11 +16,15 @@ public class BaseGadget : MonoBehaviour
 
     private void Update()
     {
-       GadgetUpdate();
+        transform.position = playerObject.transform.position;
+        transform.rotation = playerObject.transform.rotation;
+        GadgetUpdate();
     }
 
     private void FixedUpdate()
     {
+       
+        
        GadgetFixedUpdate();
     }
 
