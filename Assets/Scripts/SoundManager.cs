@@ -47,9 +47,11 @@ public class SoundManager : MonoBehaviour
 
     public void FixedUpdate()
     {
+
+        // Play wind sound based on player speed
         float limitedSpeed = Mathf.Clamp(ambienceData.playerSpeed, 0, 40);
         float volume = MapRange(limitedSpeed, 0, 40, 0, 1);
-        float pitch = MapRange(limitedSpeed, 0, 40, -2, 2);
+        float pitch = MapRange(limitedSpeed, 0, 40, -1, 2);
 
         windPlayer.volume = volume;
         windPlayer.pitch = pitch;

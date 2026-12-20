@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
 using static UnityEditor.Experimental.GraphView.Port;
@@ -24,6 +25,12 @@ public class UI : MonoBehaviour
     void Start()
     {
         gameOverUI.OnGameStart();
+        StartCoroutine(DelayedMainMenu());
+    }
+
+    IEnumerator DelayedMainMenu()
+    {
+        yield return null;
         GameManager.SetMainMenu(true);
     }
 

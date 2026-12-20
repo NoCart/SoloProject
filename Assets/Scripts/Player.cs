@@ -76,13 +76,13 @@ public class Player : MonoBehaviour
         GameManager.closeMainMenu += OnMainMenuClose;
         stateMachine = GetComponent<StateMachine>();
         rb = GetComponent<Rigidbody>();
-        spawnPoint = transform.position;
     }
 
     // Built in Functions
     void Start()
     {
         GameManager.respawnPlayer += Respawn;
+        spawnPoint = transform.position;
     }
 
     private void FixedUpdate()
