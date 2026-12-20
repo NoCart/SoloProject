@@ -5,6 +5,16 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    // Sounds
+
+    public AudioClip lightImpactSound;
+    public AudioClip heavyImpactSound;
+    public AudioClip massiveImpactSound;
+
+    // Scriptable Objects
+
+    public AmbienceData ambienceData;
+
     // Stats
 
     public float speed = 5.0f;
@@ -14,6 +24,8 @@ public class Player : MonoBehaviour
     public PlayerCamera playerCamera;
 
     public RunStats runStats;
+
+    public float acceleration;
 
     // Hidden stuff
 
@@ -30,7 +42,7 @@ public class Player : MonoBehaviour
 
     // Gameobjects
 
-    //public Transform feetPosition;
+    public Transform feetPosition;
 
     // UI
 
@@ -54,33 +66,61 @@ public class Player : MonoBehaviour
 
     public void OnJump(InputValue value)
     {
-        print(value.Get<float>());
         jumpPressed = value.Get<float>() != 0f;
     }
 
+    private void Awake()
+    {
+        GameManager.gameEnd += OnGameOver;
+        GameManager.openMainMenu += OnMainMenuOpen;
+        GameManager.closeMainMenu += OnMainMenuClose;
+        stateMachine = GetComponent<StateMachine>();
+        rb = GetComponent<Rigidbody>();
+        spawnPoint = transform.position;
+    }
 
     // Built in Functions
     void Start()
     {
-        spawnPoint = transform.position;
-        GameManager.gameEnd += OnGameOver;
         GameManager.respawnPlayer += Respawn;
-        stateMachine = GetComponent<StateMachine>();
-        rb = GetComponent<Rigidbody>();
+    }
+
+    private void FixedUpdate()
+    {
+        ambienceData.playerSpeed = rb.linearVelocity.magnitude;
     }
 
     // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     public void OnCollisionEnter(Collision collision)
     {
+
         if (dead) { return; }
-        runStats.damage += collision.impulse.magnitude;
-        runStats.distanceTraveled = Vector3.Distance(transform.position, spawnPoint);
-        print(runStats.damage);
+
+        float damage = collision.impulse.magnitude;
+        
+        if (collision.gameObject.CompareTag("SuperRamp")) /*https://discussions.unity.com/t/getting-the-normals-of-the-surfaces-at-a-collision-point/701954*/
+        {
+            print("HIT RAMP");
+            damage += 100;
+            if (stateMachine.GetState() is WalkState)
+            {
+                stateMachine.TransitionTo(GetComponent<CrashState>());
+            }
+            GameManager.PlaySoundAt(transform.position, massiveImpactSound, (int)SoundManager.SoundTypes.Impact);
+            rb.AddForce(collision.gameObject.transform.forward * 100f, ForceMode.Impulse);
+        }
+
+        print(damage);
+        runStats.damage += damage;
+        if (damage > 100)
+        {
+            GameManager.PlaySoundAt(transform.position, heavyImpactSound, (int)SoundManager.SoundTypes.Impact);
+        }
+        else if (damage > 30) {
+            GameManager.PlaySoundAt(transform.position, lightImpactSound, (int)SoundManager.SoundTypes.Impact);
+        }
+            runStats.distanceTraveled = Vector3.Distance(transform.position, spawnPoint);
         if (collision.gameObject.CompareTag("EndingWall") == true)
         {
             GameManager.EndGame(true);
@@ -96,6 +136,7 @@ public class Player : MonoBehaviour
     {
         GameManager.gameEnd -= OnGameOver;
         GameManager.respawnPlayer -= Respawn;
+        GameManager.openMainMenu -= OnMainMenuOpen;
     }
 
     // Game Manager Events
@@ -112,16 +153,34 @@ public class Player : MonoBehaviour
         return lastCollision;
     }
 
-    //public bool isOnGround()
-    //{
-    //    return Physics.SphereCast(new Ray(feetPosition.position, -transform.up), onGroundSpherecastRadius, 0.1f);
-    //}
+    public bool IsOnGround()
+    {
+        return Physics.SphereCast(new Ray(transform.position, Vector3.down), 0.5f, 0.7f);
+    }
 
     public void Respawn()
     {
-        transform.position = spawnPoint;
+        rb.position = spawnPoint;
         rb.linearVelocity = Vector3.zero;
         stateMachine.TransitionTo(GetComponent<WalkState>());
+        stateMachine.frozen = false;
+        dead = false;
+        runStats.distanceTraveled = 0f;
+        runStats.damage = 0f;
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
+    public void OnMainMenuOpen()
+    {
+        rb.position = spawnPoint;
+        rb.linearVelocity = Vector3.zero;
+        stateMachine.TransitionTo(GetComponent<WalkState>());
+        stateMachine.frozen = true;
+        dead = true;
+    }
+
+    public void OnMainMenuClose()
+    {
         stateMachine.frozen = false;
         dead = false;
         runStats.distanceTraveled = 0f;
