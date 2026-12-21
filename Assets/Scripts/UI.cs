@@ -80,6 +80,7 @@ public class UI : MonoBehaviour
 
     public void OnUIReload(PanelRenderer renderer, VisualElement root, int version)
     {
+        // End Game Menu
         Button resetButton = new Button();
         resetButton.text = "Try again";
         resetButton.clicked += OnResetButtonPressed;
@@ -90,10 +91,34 @@ public class UI : MonoBehaviour
         mainMenuButton.clicked += OnMainMenuButtonPressed;
         root.ElementAt(0).Add(mainMenuButton);
 
+        // Main Menu
+
         Button playButton = new Button();
         playButton.text = "Play";
         playButton.clicked += OnPlayButtonPressed;
         root.ElementAt(1).Add(playButton);
+
+        // Shop Menu
+
+        VisualElement itemsContainer = root.ElementAt(2).ElementAt(1);
+
+        for (int i = 0; i < shopMenuUI.items.Count; i++)
+        {
+            ShopItemData item = shopMenuUI.items[i];
+            VisualElement itemRoot = new VisualElement();
+            itemRoot.pickingMode = PickingMode.Ignore;
+            Label itemLabel = new Label();
+            itemLabel.text = item.itemName;
+            itemRoot.Add(itemLabel);
+
+            Button buyButton = new Button();
+            buyButton.text =  "$" + item.price;
+            item.itemButton = buyButton;
+            buyButton.clicked += item.OnButtonPressed;
+            itemRoot.Add(buyButton);
+
+            itemsContainer.Add(itemRoot);
+        }
     }
 
     // UI Button functions

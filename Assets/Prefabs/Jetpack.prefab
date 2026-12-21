@@ -158,5 +158,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Jetpack
   playerObject: {fileID: 0}
-  offset: {x: -0.5, y: 0, z: 0}
-  thrust: 10
+  thrust: 40

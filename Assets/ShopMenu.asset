@@ -12,4 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94b19bed2098f954791c7df6c5383458, type: 3}
   m_Name: ShopMenu
   m_EditorClassIdentifier: Assembly-CSharp::ShopMenuUI
-  opacity: 0
+  opacity: 1
+  items:
+  - {fileID: 11400000, guid: 927ba6b54bf222e4c938306dd78606a6, type: 2}
+  - {fileID: 11400000, guid: cc088d468afba3f428be905cc3609434, type: 2}

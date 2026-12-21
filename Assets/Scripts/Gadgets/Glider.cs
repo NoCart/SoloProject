@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class NewMonoBehaviourScript : BaseGadget
+public class Glider : BaseGadget
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public override void GadgetFixedUpdate()
