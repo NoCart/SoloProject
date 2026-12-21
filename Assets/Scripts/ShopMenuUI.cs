@@ -12,5 +12,13 @@ public class ShopMenuUI : ScriptableObject
 
     public List<ShopItemData> items;
 
+    public void ResetItems()
+    {
+        for (int i = 0; i < items.Count; i++)
+        {
+            items[i].purchased = false;
+            items[i].equipped = false;
+        }
+    }
 
 }

@@ -30,6 +30,11 @@ public class UI : MonoBehaviour
     }
     void Start()
     {
+        // Reset money and items
+        shopMenuUI.ResetItems();
+        runStats.money = 0;
+
+
         gameOverUI.OnGameStart();
         StartCoroutine(DelayedMainMenu());
     }
@@ -104,6 +109,7 @@ public class UI : MonoBehaviour
 
         for (int i = 0; i < shopMenuUI.items.Count; i++)
         {
+
             ShopItemData item = shopMenuUI.items[i];
             VisualElement itemRoot = new VisualElement();
             itemRoot.pickingMode = PickingMode.Ignore;
@@ -113,7 +119,11 @@ public class UI : MonoBehaviour
 
             Button buyButton = new Button();
             buyButton.text =  "$" + item.price;
+
+            // Pass some refrences to item since we already have them in UI
             item.itemButton = buyButton;
+            item.stats = runStats;
+
             buyButton.clicked += item.OnButtonPressed;
             itemRoot.Add(buyButton);
 

@@ -44,6 +44,7 @@ public class GameOverUI : ScriptableObject
         bonususList = "- " + Mathf.Ceil(stats.damage) + " damage taken";
         bonususList = bonususList + "\n- " + Mathf.Ceil(stats.distanceTraveled) + "m traveled";
         int score = (Mathf.CeilToInt(stats.distanceTraveled) / 20) * Mathf.CeilToInt(stats.damage);
+        stats.money += score;
         bonususList = bonususList + "\nScore: " + score;
     }
 }

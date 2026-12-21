@@ -27,6 +27,9 @@ public class Player : MonoBehaviour
 
     public float acceleration;
 
+    // Prevent player from leaving map
+    public float killDistance = 600f;
+
     // Hidden stuff
 
     private Collision lastCollision;
@@ -41,8 +44,6 @@ public class Player : MonoBehaviour
     //public float onGroundSpherecastRadius;
 
     // Gameobjects
-
-    public Transform feetPosition;
 
     // UI
 
@@ -92,6 +93,11 @@ public class Player : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (Vector3.Distance(transform.position, spawnPoint) >= killDistance)
+        {
+            runStats.distanceTraveled = killDistance;
+            GameManager.EndGame(false);
+        }
         ambienceData.playerSpeed = rb.linearVelocity.magnitude;
     }
 

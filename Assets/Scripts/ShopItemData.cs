@@ -13,6 +13,7 @@ public class ShopItemData : ScriptableObject
     public bool equipped = false;
 
     [NonSerialized] public Button itemButton;
+    [NonSerialized] public RunStats stats;
 
     public void OnButtonPressed()
     {
@@ -28,6 +29,12 @@ public class ShopItemData : ScriptableObject
 
     public void AttemptPurchase()
     {
+        if (price > stats.money)
+        {
+            Console.WriteLine(stats.money);
+            return;
+        }
+        stats.money -= price;
         itemButton.text = "Equip";
         purchased = true;
     }

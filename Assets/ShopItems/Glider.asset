@@ -16,3 +16,4 @@ MonoBehaviour:
   price: 200
   gadget: {fileID: 9042491571257922210, guid: f9dda88ce746e704da4d4ac8f25da17a, type: 3}
   purchased: 0
+  equipped: 0

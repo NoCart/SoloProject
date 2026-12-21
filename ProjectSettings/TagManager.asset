@@ -8,6 +8,7 @@ TagManager:
   - EndingWall
   - KillArea
   - SoundSource
+  - Garage
   layers:
   - Default
   - TransparentFX

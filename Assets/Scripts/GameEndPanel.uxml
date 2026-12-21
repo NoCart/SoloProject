@@ -23,7 +23,15 @@
         </Bindings>
     </ui:VisualElement>
     <ui:VisualElement name="Shop" picking-mode="Ignore" data-source="project://database/Assets/ShopMenu.asset?fileID=11400000&amp;guid=c5de24516b474bd4cae9483f1ebf5279&amp;type=2#ShopMenu" style="flex-grow: 1; top: 20%; bottom: 20%; right: 10%; left: 10%; position: absolute; background-color: rgba(255, 255, 255, 0.522);">
-        <ui:Label text="Shop" name="Title" picking-mode="Ignore" style="font-size: 32px;"/>
+        <ui:GroupBox picking-mode="Ignore" style="flex-direction: row;">
+            <ui:Label text="Shop" name="Title" picking-mode="Ignore" style="font-size: 32px;"/>
+            <ui:Label text="$" name="MoneySign" picking-mode="Ignore" style="font-size: 32px; white-space: pre; align-self: auto; align-content: auto; justify-content: center; align-items: auto;"/>
+            <ui:Label text="$" name="Amount" picking-mode="Ignore" data-source="project://database/Assets/RunStats.asset?fileID=11400000&amp;guid=20d4639403b84284d82be3a92a48ad8a&amp;type=2#RunStats" style="font-size: 32px; white-space: pre; align-self: auto; align-content: auto; justify-content: center; align-items: auto;">
+                <Bindings>
+                    <ui:DataBinding property="text" data-source-path="money" binding-mode="ToTarget"/>
+                </Bindings>
+            </ui:Label>
+        </ui:GroupBox>
         <ui:GroupBox name="Items" picking-mode="Ignore" style="align-items: center; flex-direction: row;"/>
         <Bindings>
             <ui:DataBinding property="style.opacity" data-source-path="opacity" binding-mode="ToTarget"/>
