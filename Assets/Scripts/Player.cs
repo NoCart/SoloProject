@@ -52,6 +52,11 @@ public class Player : MonoBehaviour
 
 
     // UI System Functions
+
+    public void OnShopButton() {
+        print("SHOP PRESSED");
+        GameManager.ToggleShopMenu();
+    }
     public void OnMove(InputValue value)
     {
         rawInputVector = value.Get<Vector2>();

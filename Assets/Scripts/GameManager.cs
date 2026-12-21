@@ -11,6 +11,8 @@ public class GameManager : MonoBehaviour
     public static UnityAction openMainMenu;
     public static UnityAction closeMainMenu;
 
+    public static UnityAction toggleShopMenu;
+
     public static void EndGame(bool playerWins)
     {
         gameEnd.Invoke();
@@ -41,5 +43,10 @@ public class GameManager : MonoBehaviour
         {
             closeMainMenu.Invoke();
         }
+    }
+
+    public static void ToggleShopMenu()
+    {
+        toggleShopMenu.Invoke();
     }
 }

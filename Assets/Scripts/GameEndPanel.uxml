@@ -22,4 +22,11 @@
             <ui:DataBinding property="style.opacity" data-source-path="opacity" binding-mode="ToTarget"/>
         </Bindings>
     </ui:VisualElement>
+    <ui:VisualElement name="Shop" picking-mode="Ignore" data-source="project://database/Assets/ShopMenu.asset?fileID=11400000&amp;guid=c5de24516b474bd4cae9483f1ebf5279&amp;type=2#ShopMenu" style="flex-grow: 1; top: 20%; bottom: 20%; right: 10%; left: 10%; position: absolute; background-color: rgba(255, 255, 255, 0.522);">
+        <ui:Label text="Shop" name="Title" style="font-size: 32px;"/>
+        <ui:GroupBox name="Items" style="align-items: center; flex-direction: row;"/>
+        <Bindings>
+            <ui:DataBinding property="style.opacity" data-source-path="opacity" binding-mode="ToTarget"/>
+        </Bindings>
+    </ui:VisualElement>
 </ui:UXML>

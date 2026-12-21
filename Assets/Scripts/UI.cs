@@ -7,9 +7,14 @@ public class UI : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public GameOverUI gameOverUI;
     public MainMenuUI mainMenuUI;
+    public ShopMenuUI shopMenuUI;
+
     public RunStats runStats;
 
     private PanelRenderer panelRenderer;
+    private bool shopOpen = false;
+    private bool mainMenuOpen = false;
+    private bool endScreenOpen = false;
 
 
     private void Awake()
@@ -19,6 +24,7 @@ public class UI : MonoBehaviour
         GameManager.playerLose += OnPlayerLose;
         GameManager.openMainMenu += OnMainMenuOpen;
         GameManager.closeMainMenu += OnMainMenuClose;
+        GameManager.toggleShopMenu += OnShopMenuToggle;
         panelRenderer = GetComponent<PanelRenderer>();
         panelRenderer.RegisterUIReloadCallback(OnUIReload);
     }
@@ -37,7 +43,28 @@ public class UI : MonoBehaviour
     // Update is called once per frame
     public void OnGameEnd()
     {
+        shopMenuUI.opacity = 0;
+        endScreenOpen = true;
         gameOverUI.OnGameEnd();
+    }
+
+    public void OnShopMenuToggle()
+    {
+       
+        if (endScreenOpen || mainMenuOpen)
+        {
+            return;
+        }
+        shopOpen = !shopOpen;
+        if (shopOpen) { 
+            UnityEngine.Cursor.lockState = CursorLockMode.None;
+            shopMenuUI.opacity = 1;
+        }
+        else
+        {
+            UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+            shopMenuUI.opacity = 0;
+        }
     }
     public void OnPlayerWin()
     {
@@ -73,17 +100,30 @@ public class UI : MonoBehaviour
 
     public void OnResetButtonPressed()
     {
+        if (!endScreenOpen)
+        {
+            return;
+        }
+        endScreenOpen = false;
         gameOverUI.OnResetButtonPressed();
     }
 
     public void OnMainMenuButtonPressed()
     {
+        if (!endScreenOpen) {
+            return;
+        }
+        endScreenOpen = false;
         gameOverUI.opacity = 0f;
         GameManager.SetMainMenu(true);
     }
 
     public void OnPlayButtonPressed()
     {
+        if (!mainMenuOpen)
+        {
+            return;
+        }
         GameManager.SetMainMenu(false);
     }
 
@@ -94,15 +134,19 @@ public class UI : MonoBehaviour
         GameManager.playerLose -= OnPlayerLose;
         GameManager.openMainMenu -= OnMainMenuOpen;
         GameManager.closeMainMenu -= OnMainMenuClose;
+        GameManager.toggleShopMenu -= OnShopMenuToggle;
     }
 
     public void OnMainMenuOpen()
     {
+        shopMenuUI.opacity = 0;
+        mainMenuOpen = true;
         mainMenuUI.OnMainMenuOpen();
     }
 
     public void OnMainMenuClose()
     {
+        mainMenuOpen = false;
         mainMenuUI.OnMainMenuClose();
     }
 }
