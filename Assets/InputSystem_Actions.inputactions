@@ -105,6 +105,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "ResetButton",
+                    "type": "Button",
+                    "id": "7faa2421-1ad6-48a3-b527-a5a7593183fb",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -484,8 +494,8 @@
                 },
                 {
                     "name": "",
-                    "id": "62d3b899-488d-4cf0-829b-40fb3c4ad3eb",
-                    "path": "",
+                    "id": "450ca953-4962-492d-9add-94124dbdc7bb",
+                    "path": "<Keyboard>/b",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -495,12 +505,12 @@
                 },
                 {
                     "name": "",
-                    "id": "450ca953-4962-492d-9add-94124dbdc7bb",
-                    "path": "<Keyboard>/b",
+                    "id": "8221b267-3ab6-4b4e-a9cc-3573dd35bb13",
+                    "path": "<Keyboard>/r",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "ShopButton",
+                    "action": "ResetButton",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

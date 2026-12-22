@@ -5,7 +5,7 @@ public class AirState : State
     public override void Enter()
     {
         rb.freezeRotation = false;
-        rb.AddForce(new Vector3(0, 50, 0), ForceMode.Impulse);
+        rb.AddForce(new Vector3(0, player.jumpForce, 0), ForceMode.Impulse);
     }
     public override void Exit()
     {

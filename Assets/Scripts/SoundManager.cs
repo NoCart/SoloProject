@@ -6,21 +6,23 @@ using UnityEngine;
 public class SoundManager : MonoBehaviour
 {
 
-    // Tracks
-
+    // Info for wind sounds
     public AmbienceData ambienceData;
 
     public AudioSource windPlayer;
-
+    
+    // Music for different game states
     public AudioClip inGameMusic;
     public AudioClip mainMenuMusic;
     public AudioClip gameOverMusic;
 
-
+    // Prevents too many sounds from playing at once
     private float lastSoundTime = 0;
 
+    // BG music source
     AudioSource backgroundMusicSource;
 
+    // Identifies the type of sound so we know how to handle it
     public enum SoundTypes
     {
         Default = 0,
@@ -95,6 +97,7 @@ public class SoundManager : MonoBehaviour
         source.transform.position = position;
         source.AddComponent<AudioSource>();
         source.tag = "SoundSource";
+        //source.GetComponent<AudioSource>().spatialBlend = 1f; // Removed because one of the sounds doesn't seem to work well with this. Technicly no spatial audio implementation yet
 
         if (soundType == (int)SoundTypes.Impact)
         {
@@ -106,6 +109,7 @@ public class SoundManager : MonoBehaviour
 
     private void Update()
     {
+        // Remove sources that already finished playing
         GameObject[] sources = GameObject.FindGameObjectsWithTag("SoundSource");
         foreach (var item in sources)
         {

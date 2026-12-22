@@ -2601,7 +2601,7 @@ MonoBehaviour:
   massiveImpactSound: {fileID: 8300000, guid: 9e0a409a0f7ac5a4f8797b74fd7a4911, type: 3}
   ambienceData: {fileID: 11400000, guid: 4ea18d162afa3884e86a96573e33e722, type: 2}
   speed: 20
-  gravity: 5
+  jumpForce: 50
   playerCamera: {fileID: 1072617668}
   runStats: {fileID: 11400000, guid: 20d4639403b84284d82be3a92a48ad8a, type: 2}
   acceleration: 20

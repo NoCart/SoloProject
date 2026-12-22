@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
-using static UnityEditor.Experimental.GraphView.Port;
 public class UI : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -48,6 +47,10 @@ public class UI : MonoBehaviour
     // Update is called once per frame
     public void OnGameEnd()
     {
+        if (mainMenuOpen)
+        {
+            return;
+        }
         shopMenuUI.opacity = 0;
         endScreenOpen = true;
         gameOverUI.OnGameEnd();
@@ -102,6 +105,11 @@ public class UI : MonoBehaviour
         playButton.text = "Play";
         playButton.clicked += OnPlayButtonPressed;
         root.ElementAt(1).Add(playButton);
+
+        Button quitButton = new Button();
+        quitButton.text = "Quit";
+        quitButton.clicked += OnQuitButtonPressed;
+        root.ElementAt(1).Add(quitButton);
 
         // Shop Menu
 
@@ -183,5 +191,10 @@ public class UI : MonoBehaviour
     {
         mainMenuOpen = false;
         mainMenuUI.OnMainMenuClose();
+    }
+
+    public void OnQuitButtonPressed()
+    {
+        Application.Quit();
     }
 }
