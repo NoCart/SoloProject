@@ -68,9 +68,9 @@ public class PlayerCamera : MonoBehaviour
         transform.rotation = Quaternion.Euler(eulerRotation);
 
         RaycastHit hit;
-        if (Physics.Raycast(transform.position, -transform.forward, out hit, cameraDistance, 256))
+        if (Physics.SphereCast(new Ray(transform.position, -transform.forward), 0.4f, out hit, cameraDistance, 256))
         {
-            cameraObject.transform.position = hit.point + hit.normal * 0.01f;
+            cameraObject.transform.position = hit.point + hit.normal * 0.4f;
         }
         else
         {
